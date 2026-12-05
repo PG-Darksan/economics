@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>経済学アトラス — 動く図解とシミュレーションで体系的に学ぶ経済学</title>
+  <meta
+    name="description"
+    content="ミクロ経済学・マクロ経済学・金融政策・ゲーム理論・行動経済学・国際経済・経済思想史を、6つの動くインタラクティブ実験室と15問クイズ・52語辞典で直感的に学べる総合学習サイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="経済学アトラス — 動く図解とシミュレーションで体系的に学ぶ経済学" />
+  <meta
+    property="og:description"
+    content="需給曲線と死荷重、IS-LM分析、信用創造、ナッシュ均衡、プロスペクト理論、比較優位までを動かして理解する経済学の総合学習サイト。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/economics/" />
+  <meta property="og:image" content="https://pg-darksan.github.io/economics/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://pg-darksan.github.io/economics/" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="経済学アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34" />
+        <span class="brand-text">
+          <span class="brand-title">経済学アトラス</span>
+          <span class="brand-sub">Economics Atlas</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#micro">ミクロ</a>
+        <a class="nav-link" href="#macro">マクロ</a>
+        <a class="nav-link" href="#finance">金融・財政</a>
+        <a class="nav-link" href="#game">ゲーム理論</a>
+        <a class="nav-link" href="#behavioral">行動経済学</a>
+        <a class="nav-link" href="#international">国際・経済史</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞典</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="header-counter"
+          href="#visitor-counter"
+          title="累計来客数（クリックで詳細へ）"
+          aria-label="累計来客数カウンター"
+        >
+          <span class="counter-dot" id="header-visitor-dot" aria-hidden="true"></span>
+          <span class="header-counter-label">来客</span>
+          <span class="header-counter-num" id="header-visitor-count">-----</span>
+        </a>
+
+        <button
+          class="icon-btn"
+          type="button"
+          id="open-search-btn"
+          aria-label="サイト内検索を開く"
+          title="用語・トピックを検索 (Ctrl+K)"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>検索</span>
+        </button>
+
+        <button
+          class="icon-btn"
+          type="button"
+          id="theme-toggle-btn"
+          aria-label="ライト・ダークテーマを切替"
+          title="外観テーマを切替"
+        >
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+
+        <button
+          class="icon-btn mobile-nav-toggle"
+          type="button"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="メニューを開閉"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">SYSTEMATIC ECONOMICS LEARNING ATLAS</p>
+          <h1 class="hero-title">見えない価格の力学から、<br />世界経済の設計図まで。</h1>
+          <p class="hero-lead">
+            経済学は「限られた資源をどう選び、どう配分するか」を解き明かす選択の科学です。
+            ミクロ・マクロ・金融・ゲーム理論・行動経済学・国際経済・経済思想史までを、
+            <strong>実際に動かせる6つの実験室</strong>と図解・クイズで一気通貫に学べます。
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#micro">第1章：ミクロ経済から学ぶ ↓</a>
+            <a class="btn btn-secondary" href="#quiz-glossary">15問クイズに挑戦する</a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div>
+              <div class="hero-stat-val">7 Chapters</div>
+              <div class="hero-stat-label">大学教養〜検定水準を体系網羅</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">6 Interactive Labs</div>
+              <div class="hero-stat-label">需給・IS-LM・信用創造・ゲーム・行動</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">52 Terms · 15 Quiz</div>
+              <div class="hero-stat-label">検索付き用語辞典 &amp; 解説付き演習</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Live Interactive Market Widget -->
+        <aside class="hero-widget" aria-label="ライブ需要・供給シミュレーター">
+          <div class="hero-widget-head">
+            <div>
+              <h2 class="hero-widget-title">体験：市場価格はどう決まる？</h2>
+              <div class="hero-widget-sub">ボタンで需要・供給ショックを与えて均衡点 E* の変化を観察</div>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="hero-market-canvas" width="520" height="290" aria-label="需要曲線と供給曲線の均衡グラフ"></canvas>
+          </div>
+
+          <div class="hero-mini-controls" role="group" aria-label="市場ショックのシナリオ選択">
+            <button type="button" class="chip is-active" data-hero-preset="base">標準均衡</button>
+            <button type="button" class="chip" data-hero-preset="boom">需要急増（好景気）</button>
+            <button type="button" class="chip" data-hero-preset="oil">供給ショック（原油高）</button>
+            <button type="button" class="chip" data-hero-preset="tech">技術革新（生産増）</button>
+          </div>
+
+          <div class="hero-mini-readout">
+            <div class="mini-metric">
+              <div class="mini-metric-label">均衡価格 P*</div>
+              <div class="mini-metric-val" id="hero-eq-price">50</div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-metric-label">均衡取引量 Q*</div>
+              <div class="mini-metric-val" id="hero-eq-qty">50</div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-metric-label">社会的総余剰</div>
+              <div class="mini-metric-val" id="hero-eq-surplus">2,000</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ROADMAP & STUDY PROGRESS
+         ==================================================================== -->
+    <section class="roadmap-band" id="roadmap" aria-label="学習ロードマップ">
+      <div class="container">
+        <div class="roadmap-head">
+          <h2 class="roadmap-title">学習ロードマップ（全7章）</h2>
+          <div class="progress-pill">
+            <span>学習進捗</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="study-progress-fill"></div>
+            </div>
+            <strong class="mono" id="study-progress-text">0 / 7 章</strong>
+          </div>
+        </div>
+        <div class="roadmap-grid" id="roadmap-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 01: ミクロ経済学
+         ==================================================================== -->
+    <section class="section" id="micro">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-index">CHAPTER 01 · MICROECONOMICS</p>
+            <h2 class="section-title">ミクロ経済学 — 価格メカニズム・余剰・市場の失敗</h2>
+            <p class="section-lead">
+              家計（効用最大化）と企業（利潤最大化）の意思決定が市場で出会い、価格を通じて資源が配分される仕組みと、市場だけでは解決できない「市場の失敗」を学びます。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-chapter="micro">○ この章を学習済みにする</button>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="concept-card">
+            <span class="concept-tag">Scarcity &amp; Choice</span>
+            <h3>希少性・機会費用・サンクコスト</h3>
+            <p>
+              時間・所得・資源は有限（希少）なため、あらゆる選択にはトレードオフが伴います。選んだ行動の本当のコストは「諦めた最善の選択肢の価値（<strong>機会費用</strong>）」であり、すでに払って回収不能な<strong>サンクコスト</strong>は意思決定から切り離すのが合理的です。
+            </p>
+            <div class="formula-box">
+              経済的利潤 = 総収入 − (明示的費用 + 機会費用)
+              <span class="formula-note">会計上の黒字でも、別の事業でより稼げたなら経済的利潤は赤字になり得る</span>
+            </div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-tag is-slate">Marginal Analysis</span>
+            <h3>限界分析（限界効用と限界費用）</h3>
+            <p>
+              経済学は「平均」ではなく「あと1単位増やしたときの変化（<strong>限界</strong>）」で最適点を判断します。消費者は1円あたりの限界効用が等しくなるように買い、企業は追加1単位の収入と費用が一致する点で利潤を最大化します。
+            </p>
+            <div class="formula-box">
+              利潤最大化条件：MR = MC
+              <span class="formula-note">完全競争市場では価格 P = MR となるため P = MC で効率的生産が達成される</span>
+            </div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-tag is-amber">Elasticity</span>
+            <h3>需要の価格弾力性と売上高</h3>
+            <p>
+              価格が1%上がったとき需要量が何%減るかを測る指標です。水・米・医薬品など代替が効かない<strong>必需品（弾力性 &lt; 1）</strong>は値上げで売上が増え、旅行やブランド品など<strong>贅沢品（弾力性 &gt; 1）</strong>は値上げで売上が減ります。
+            </p>
+            <div class="formula-box">
+              ε = | (ΔQ / Q) ÷ (ΔP / P) |
+              <span class="formula-note">課税の負担（帰着）は、需要と供給のうち弾力性が小さい側に重くのしかかる</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 1: Micro Market -->
+        <div class="lab-panel" id="lab-micro">
+          <div class="lab-header">
+            <div>
+              <p class="lab-badge">INTERACTIVE LAB 01 · PARTIAL EQUILIBRIUM</p>
+              <h3 class="lab-title">需給均衡・従量税・死荷重・価格統制シミュレーター</h3>
+              <p class="lab-desc">
+                需要・供給シフト、弾力性、税金、価格上限（家賃規制など）や価格下限（最低賃金など）を動かして、余剰と死荷重（Deadweight Loss）の変化をリアルタイム観察できます。
+              </p>
+            </div>
+            <div class="chip-group" role="group" aria-label="ミクロ経済プリセット">
+              <button type="button" class="chip is-active" data-micro-preset="normal">自由市場</button>
+              <button type="button" class="chip" data-micro-preset="tax">従量税 (+24円)</button>
+              <button type="button" class="chip" data-micro-preset="inelastic">必需品へ課税</button>
+              <button type="button" class="chip" data-micro-preset="ceiling">価格上限（品不足）</button>
+              <button type="button" class="chip" data-micro-preset="floor">価格下限（売れ残り）</button>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-controls">
+              <div class="control-group">
+                <span class="control-label-row">政策介入モード</span>
+                <div class="segmented-control" role="tablist" aria-label="政策介入モード">
+                  <button type="button" class="seg-btn is-active" data-micro-mode="tax">従量税</button>
+                  <button type="button" class="seg-btn" data-micro-mode="ceiling">価格上限</button>
+                  <button type="button" class="seg-btn" data-micro-mode="floor">価格下限</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="micro-demand-shift">
+                  <span>需要シフト（所得・流行）</span>
+                  <span class="control-value" id="micro-demand-shift-val">0</span>
+                </label>
+                <input id="micro-demand-shift" type="range" min="-25" max="25" step="1" value="0" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="micro-supply-shift">
+                  <span>供給シフト（技術革新 / コスト高）</span>
+                  <span class="control-value" id="micro-supply-shift-val">0</span>
+                </label>
+                <input id="micro-supply-shift" type="range" min="-25" max="25" step="1" value="0" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="micro-demand-slope">
+                  <span>需要曲線の傾き（大きいほど非弾力的）</span>
+                  <span class="control-value" id="micro-demand-slope-val">0.85</span>
+                </label>
+                <input id="micro-demand-slope" type="range" min="0.45" max="1.8" step="0.05" value="0.85" />
+                <span class="control-hint">傾きが急（必需品）だと課税しても取引量が減りにくく、買い手負担が増えます。</span>
+              </div>
+
+              <div class="control-group" id="micro-tax-group">
+                <label class="control-label-row" for="micro-tax">
+                  <span>従量税 t（1個あたり）</span>
+                  <span class="control-value" id="micro-tax-val">0 円</span>
+                </label>
+                <input id="micro-tax" type="range" min="0" max="42" step="2" value="0" />
+              </div>
+
+              <div class="control-group" id="micro-price-group" hidden>
+                <label class="control-label-row" for="micro-control-price">
+                  <span id="micro-control-price-label">統制価格 P</span>
+                  <span class="control-value" id="micro-control-price-val">44 円</span>
+                </label>
+                <input id="micro-control-price" type="range" min="20" max="100" step="2" value="44" />
+              </div>
+            </div>
+
+            <div>
+              <div class="canvas-frame">
+                <canvas id="micro-canvas" width="700" height="370" aria-label="ミクロ経済学の需給・余剰・死荷重グラフ"></canvas>
+              </div>
+              <div class="lab-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>需要曲線 D / 消費者余剰</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-slate);"></span>供給曲線 S / 生産者余剰</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-amber);"></span>政府税収</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-terracotta);"></span>死荷重 (DWL) / 超過需給</span>
+              </div>
+
+              <div class="lab-metrics">
+                <div class="metric-box">
+                  <div class="metric-label">買い手支払価格</div>
+                  <div class="metric-val" id="micro-pb">60 円</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">売り手受取価格</div>
+                  <div class="metric-val" id="micro-ps">60 円</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">実取引量 Q</div>
+                  <div class="metric-val is-blue" id="micro-q">50.0</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">消費者余剰 (CS)</div>
+                  <div class="metric-val is-green" id="micro-cs">1,063</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">生産者余剰 (PS)</div>
+                  <div class="metric-val is-blue" id="micro-psur">1,063</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">政府税収</div>
+                  <div class="metric-val is-amber" id="micro-taxrev">0</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">死荷重 (DWL)</div>
+                  <div class="metric-val is-red" id="micro-dwl">0</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">需要の価格弾力性</div>
+                  <div class="metric-val" id="micro-elast">1.41</div>
+                </div>
+              </div>
+
+              <div class="lab-insight" id="micro-insight"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">市場構造の4類型比較</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>市場構造</th>
+                <th>企業数</th>
+                <th>財の性質</th>
+                <th>参入障壁</th>
+                <th>価格支配力と効率性</th>
+                <th>代表例</th>
+              </tr>
+            </thead>
+            <tbody id="market-structures-body"></tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-title">市場の失敗と政府の役割</h3>
+        <div class="card-grid-2" id="market-failures-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02: マクロ経済学
+         ==================================================================== -->
+    <section class="section section-alt" id="macro">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-index">CHAPTER 02 · MACROECONOMICS</p>
+            <h2 class="section-title">マクロ経済学 — GDP・景気循環・IS-LM分析</h2>
+            <p class="section-lead">
+              国全体の生産（GDP）・物価・失業・金利の動きを俯瞰し、財政政策と金融政策が景気へどのように波及するかを体系的に理解します。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-chapter="macro">○ この章を学習済みにする</button>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="concept-card">
+            <span class="concept-tag">GDP Accounting</span>
+            <h3>GDPの三面等価の原則</h3>
+            <p>
+              一国で新たに生み出された付加価値の総額（<strong>生産面</strong>）は、賃金・利潤として家計や企業へ渡り（<strong>分配面</strong>）、最終的に消費・投資・政府支出・純輸出として使われます（<strong>支出面</strong>）。この3つは必ず一致します。
+            </p>
+            <div class="formula-box">
+              Y = C + I + G + (X − M)
+              <span class="formula-note">C:個人消費 / I:民間投資 / G:政府支出 / X−M:純輸出（輸出−輸入）</span>
+            </div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-tag is-terracotta">Inflation &amp; Jobs</span>
+            <h3>物価変動とフィリップス曲線</h3>
+            <p>
+              需要過熱による<strong>ディマンドプル・インフレ</strong>と、原材料高による<strong>コストプッシュ・インフレ</strong>は性質が異なります。短期では失業率低下とインフレ上昇がトレードオフ（フィリップス曲線）になりやすく、景気停滞下の物価高は<strong>スタグフレーション</strong>と呼ばれます。
+            </p>
+            <div class="formula-box">
+              GDPデフレーター = (名目GDP ÷ 実質GDP) × 100
+              <span class="formula-note">CPIと異なり輸入品価格を除いた国内発の物価圧力を捉える</span>
+            </div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-tag is-slate">Long-Run Growth</span>
+            <h3>長期経済成長とソローモデル</h3>
+            <p>
+              短期の景気は「需要」で揺れますが、10年・30年の豊かな生活を決めるのは供給側の生産能力です。資本蓄積には収穫逓減があるため、持続的な1人あたりGDP成長の真のエンジンは<strong>技術革新・全要素生産性（TFP）</strong>です。
+            </p>
+            <div class="formula-box">
+              Y = A · F(K, L)
+              <span class="formula-note">A:全要素生産性(TFP) / K:資本ストック / L:労働投入（人口×労働時間）</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 2: IS-LM & Multiplier -->
+        <div class="lab-panel" id="lab-macro">
+          <div class="lab-header">
+            <div>
+              <p class="lab-badge">INTERACTIVE LAB 02 · MACROECONOMIC POLICY</p>
+              <h3 class="lab-title">IS-LM 分析 &amp; ケインズ乗数波及シミュレーター</h3>
+              <p class="lab-desc">
+                財政政策（ISシフト）と金融政策（LMシフト）の相乗効果、金利上昇によるクラウディングアウト、そして「流動性のわな」での逆転現象を動かして確認できます。
+              </p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="マクロシミュレーター切替">
+              <button type="button" class="seg-btn is-active" id="macro-tab-islm">IS-LM 分析</button>
+              <button type="button" class="seg-btn" id="macro-tab-mult">ケインズ乗数の波及</button>
+            </div>
+          </div>
+
+          <!-- Tab A: IS-LM -->
+          <div class="lab-grid" id="macro-panel-islm">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label-row" for="islm-fiscal">
+                  <span>財政政策（政府支出 G / 減税）</span>
+                  <span class="control-value" id="islm-fiscal-val">0 兆円</span>
+                </label>
+                <input id="islm-fiscal" type="range" min="-60" max="80" step="5" value="0" />
+                <span class="control-hint">プラスで IS曲線が右シフト（需要拡大・金利上昇圧力）</span>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="islm-money">
+                  <span>金融政策（マネーサプライ M）</span>
+                  <span class="control-value" id="islm-money-val">0</span>
+                </label>
+                <input id="islm-money" type="range" min="-80" max="100" step="5" value="0" />
+                <span class="control-hint">プラス（金融緩和）で LM曲線が右シフト（金利低下・投資刺激）</span>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="islm-mpc">
+                  <span>限界消費性向 c</span>
+                  <span class="control-value" id="islm-mpc-val">0.65</span>
+                </label>
+                <input id="islm-mpc" type="range" min="0.40" max="0.85" step="0.05" value="0.65" />
+                <span class="control-hint">高いほど消費連鎖が大きくなり、IS曲線のシフト幅が広がります。</span>
+              </div>
+
+              <label class="toggle-row" for="islm-trap">
+                <span>流動性のわな（ゼロ金利下限）を再現</span>
+                <input id="islm-trap" type="checkbox" />
+              </label>
+
+              <div class="chip-group">
+                <button type="button" class="btn btn-secondary btn-sm" id="islm-preset-mix">ポリシーミックス</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="islm-reset">初期値に戻す</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="canvas-frame">
+                <canvas id="islm-canvas" width="700" height="350" aria-label="IS-LM分析グラフ"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="metric-box">
+                  <div class="metric-label">均衡GDP Y1</div>
+                  <div class="metric-val is-green" id="islm-y">500 兆円</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">均衡利子率 r1</div>
+                  <div class="metric-val is-blue" id="islm-r">3.00%</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">GDP変化 ΔY</div>
+                  <div class="metric-val" id="islm-dy">0 兆円</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">クラウディングアウト</div>
+                  <div class="metric-val is-red" id="islm-co">0 兆円</div>
+                </div>
+              </div>
+              <div class="lab-insight" id="islm-insight"></div>
+            </div>
+          </div>
+
+          <!-- Tab B: Multiplier -->
+          <div class="lab-grid" id="macro-panel-mult" hidden>
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label-row" for="mult-spend">
+                  <span>初期の追加支出 ΔG（公共投資など）</span>
+                  <span class="control-value" id="mult-spend-val">10 兆円</span>
+                </label>
+                <input id="mult-spend" type="range" min="2" max="30" step="1" value="10" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="mult-mpc">
+                  <span>限界消費性向 c（所得のうち消費に回る割合）</span>
+                  <span class="control-value" id="mult-mpc-val">0.70</span>
+                </label>
+                <input id="mult-mpc" type="range" min="0.20" max="0.85" step="0.05" value="0.70" />
+                <span class="control-hint">残りの (1 − c) は貯蓄に回るため、波及は等比級数で収束します。</span>
+              </div>
+
+              <div class="formula-box">
+                ΔY = ΔG × (1 + c + c² + c³ + …) = ΔG ÷ (1 − c)
+                <span class="formula-note">現実の開放経済では税金や輸入への漏れがあるため実効乗数は理論値より低下します</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="canvas-frame">
+                <canvas id="mult-canvas" width="700" height="330" aria-label="ケインズ乗数波及グラフ"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="metric-box">
+                  <div class="metric-label">理論乗数 k</div>
+                  <div class="metric-val is-green" id="mult-k">3.33 倍</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">最終GDP押上額 ΔY</div>
+                  <div class="metric-val is-red" id="mult-total">33.3 兆円</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">第8波までの累計</div>
+                  <div class="metric-val is-amber" id="mult-wave8">31.4 兆円</div>
+                </div>
+              </div>
+              <div class="lab-insight" id="mult-insight"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">経済ニュースを読み解く主要マクロ指標</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>指標名</th>
+                <th>何を測るのか</th>
+                <th>読み解きのポイント</th>
+              </tr>
+            </thead>
+            <tbody id="macro-indicators-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 03: 金融・財政・中央銀行
+         ==================================================================== -->
+    <section class="section" id="finance">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-index">CHAPTER 03 · MONEY, BANKING &amp; FISCAL POLICY</p>
+            <h2 class="section-title">金融・財政・中央銀行 — お金の誕生と金利の力学</h2>
+            <p class="section-lead">
+              中央銀行と民間銀行が世の中の通貨量をどのように増減させ、金利・物価・国債の持続可能性がどう結びついているのかを解き明かします。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-chapter="finance">○ この章を学習済みにする</button>
+        </div>
+
+        <div class="card-grid-4" id="monetary-tools-grid"></div>
+
+        <!-- Interactive Lab 3: Credit Creation & Fisher Equation -->
+        <div class="lab-panel" id="lab-finance">
+          <div class="lab-header">
+            <div>
+              <p class="lab-badge">INTERACTIVE LAB 03 · CREDIT CREATION &amp; REAL INTEREST</p>
+              <h3 class="lab-title">信用創造 &amp; フィッシャー方程式（実質金利）シミュレーター</h3>
+              <p class="lab-desc">
+                銀行が預金の一部を準備金として残し残りを貸し出す連鎖でマネーが増える仕組み（信用乗数）と、インフレが貯蓄・借入に与える実質金利の影響を体験できます。
+              </p>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label-row" for="credit-deposit">
+                  <span>初回預金額（本源的預金）</span>
+                  <span class="control-value" id="credit-deposit-val">100 万円</span>
+                </label>
+                <input id="credit-deposit" type="range" min="100" max="1000" step="50" value="100" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="credit-reserve">
+                  <span>法定準備率 r</span>
+                  <span class="control-value" id="credit-reserve-val">10%</span>
+                </label>
+                <input id="credit-reserve" type="range" min="2" max="25" step="1" value="10" />
+                <span class="control-hint">準備率が低いほど銀行は多く貸し出せるため、信用乗数 (1/r) が大きくなります。</span>
+              </div>
+
+              <hr style="border:none;border-top:1px solid var(--border-subtle);margin:4px 0;" />
+
+              <div class="control-group">
+                <label class="control-label-row" for="fisher-nominal">
+                  <span>名目金利 i（年利）</span>
+                  <span class="control-value" id="fisher-nominal-val">1.5%</span>
+                </label>
+                <input id="fisher-nominal" type="range" min="0" max="8" step="0.25" value="1.5" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="fisher-inflation">
+                  <span>予想インフレ率 πᵉ（年率）</span>
+                  <span class="control-value" id="fisher-inflation-val">2.5%</span>
+                </label>
+                <input id="fisher-inflation" type="range" min="-2" max="8" step="0.25" value="2.5" />
+              </div>
+
+              <div class="metric-box">
+                <div class="metric-label">実質金利 (r ≈ i − πᵉ) / 100万円の10年後実質価値</div>
+                <div class="metric-val" id="fisher-real">-1.00%（実質 90.4 万円）</div>
+                <div class="control-hint" id="fisher-insight" style="margin-top:4px;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="canvas-frame">
+                <canvas id="credit-canvas" width="700" height="310" aria-label="銀行の信用創造ステップグラフ"></canvas>
+              </div>
+              <div class="lab-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>貸出額（次の銀行の預金へ）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-amber);"></span>法定準備金（日銀当座預金等へ留保）</span>
+              </div>
+              <div class="lab-metrics">
+                <div class="metric-box">
+                  <div class="metric-label">理論信用乗数 (1/r)</div>
+                  <div class="metric-val is-blue" id="credit-mult">10.0 倍</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">銀行全体の最終預金総額</div>
+                  <div class="metric-val is-green" id="credit-total">1,000 万円</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">新たに創出された預金通貨</div>
+                  <div class="metric-val is-amber" id="credit-created">+900 万円</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid-2" style="margin-top: 24px;">
+          <article class="concept-card">
+            <span class="concept-tag is-slate">Bond &amp; Interest</span>
+            <h3>債券価格と金利のシーソー関係</h3>
+            <p>
+              固定利付国債の市場価格は、市場金利が上がると下落し、市場金利が下がると上昇します。また、短期国債より長期国債の方が金利が高いのが通常（順イールド）ですが、将来の景気後退が織り込まれると長期金利が短期を下回る<strong>逆イールド</strong>が発生することがあります。
+            </p>
+          </article>
+          <article class="concept-card">
+            <span class="concept-tag is-amber">Fiscal Sustainability</span>
+            <h3>政府債務の持続可能性とドーマー条件</h3>
+            <p>
+              国の借金（債務残高対GDP比）が発散するかどうかは、名目金利 <strong>r</strong> と名目GDP成長率 <strong>g</strong> の大小、およびプライマリーバランス（PB）で決まります。<strong>r &lt; g</strong> なら経済成長が債務比率を自然に押し下げ、<strong>r &gt; g</strong> ではPB黒字化なしに比率が膨張しやすくなります。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 01: HisatorNotebook (hisator-notebook.com)
+         ==================================================================== -->
+    <aside class="sponsor-band" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div class="sponsor-logo-col">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="68"
+              height="68"
+              alt="HisatorNotebook 公式アプリアイコン"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="sponsor-pr-tag">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · WINDOWS / ANDROID</p>
+            <h2 class="sponsor-title">経済学の体系ノート・PDF資料・試験対策・AI活用を、1つのアプリに統合。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップでミクロ・マクロの因果関係を構造化し、
+              経済レポートの <strong>PDF 直接書き込み・Word / Excel / Markdown 編集・広告なし動画学習</strong> まで完結できるオールインワン・ノートアプリです。
+              <strong>ChatGPT / Gemini / Claude</strong> の3大AIや、<strong>317 資格試験対策（AI用語収集・問題生成）</strong>も搭載し、経済学検定・公務員試験・日頃の経済リサーチの拠点に最適です。
+            </p>
+            <ul class="sponsor-pills">
+              <li>マインドマップ &amp; 4画面分割</li>
+              <li>317資格試験対策 &amp; AI問題生成</li>
+              <li>PDF直接書き込み &amp; Office編集</li>
+              <li>ChatGPT / Gemini / Claude 統合</li>
+              <li>広告なし集中動画プレイヤー</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta-col">
+            <a
+              class="btn btn-primary"
+              id="hisator-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトへ ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         SECTION 04: ゲーム理論＆情報の経済学
+         ==================================================================== -->
+    <section class="section section-alt" id="game">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-index">CHAPTER 04 · GAME THEORY &amp; INFORMATION</p>
+            <h2 class="section-title">ゲーム理論 — 戦略的相互依存とナッシュ均衡</h2>
+            <p class="section-lead">
+              相手の出方によって自分の最適行動が変わる状況（価格競争・交渉・オークション・環境協定）を数学的に分析する現代経済学の共通言語です。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-chapter="game">○ この章を学習済みにする</button>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="concept-card">
+            <span class="concept-tag">Nash Equilibrium</span>
+            <h3>支配戦略とナッシュ均衡</h3>
+            <p>
+              相手が何を選んでも常に得になる手を<strong>支配戦略</strong>と呼びます。支配戦略がなくても、全員が互いに最適反応を取り合い「誰も単独で手を変える理由がない状態」が<strong>ナッシュ均衡</strong>です。
+            </p>
+          </article>
+          <article class="concept-card">
+            <span class="concept-tag is-amber">Repeated Games</span>
+            <h3>繰り返しゲームと協調の誕生</h3>
+            <p>
+              1回きりの囚人のジレンマでは裏切りが起きますが、将来も取引が続く<strong>繰り返しゲーム</strong>では「裏切られたら報復し、協調には協調で返す（しっぺ返し戦略など）」ことで長期的な信頼と協調が均衡として維持されます。
+            </p>
+          </article>
+          <article class="concept-card">
+            <span class="concept-tag is-terracotta">Information</span>
+            <h3>シグナリングとスクリーニング</h3>
+            <p>
+              情報の非対称性による逆選択を克服するため、情報を持つ側がコストのかかる証明（学歴・長期保証・資格）を示すのが<strong>シグナリング</strong>、持たない側が選択肢メニュー（免責プラン等）で相手を判別するのが<strong>スクリーニング</strong>です。
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 4: Game Theory Analyzer & Repeated Dilemma Arena -->
+        <div class="lab-panel" id="lab-game">
+          <div class="lab-header">
+            <div>
+              <p class="lab-badge">INTERACTIVE LAB 04 · STRATEGIC MATRIX &amp; ARENA</p>
+              <h3 class="lab-title">2×2 利得行列ナッシュ均衡ファインダー &amp; 囚人のジレンマ対戦</h3>
+              <p class="lab-desc">
+                プリセットを選ぶか数値を直接書き換えると、各プレイヤーの最適反応（下線）・純粋ナッシュ均衡・パレート最適をリアルタイムに自動判定します。
+              </p>
+            </div>
+            <div class="chip-group" role="group" aria-label="ゲーム理論プリセット">
+              <button type="button" class="chip is-active" data-game-preset="prisoner">囚人のジレンマ</button>
+              <button type="button" class="chip" data-game-preset="stag">スタグハント</button>
+              <button type="button" class="chip" data-game-preset="chicken">チキンゲーム</button>
+              <button type="button" class="chip" data-game-preset="duopoly">寡占の価格競争</button>
+            </div>
+          </div>
+
+          <div class="card-grid-2">
+            <div>
+              <p id="game-preset-desc" style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;"></p>
+              <table class="payoff-table" aria-label="2対2 利得行列">
+                <thead>
+                  <tr>
+                    <th id="game-corner-label">A ＼ B</th>
+                    <th id="game-col-0">黙秘</th>
+                    <th id="game-col-1">自白</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th id="game-row-0">黙秘</th>
+                    <td class="payoff-cell" id="cell-0-0">
+                      <div class="payoff-inputs">
+                        <input type="number" class="payoff-num" id="p1-0-0" aria-label="行1列1 プレイヤー1利得" />
+                        <span>,</span>
+                        <input type="number" class="payoff-num" id="p2-0-0" aria-label="行1列1 プレイヤー2利得" />
+                      </div>
+                      <div class="cell-badges" id="badges-0-0"></div>
+                    </td>
+                    <td class="payoff-cell" id="cell-0-1">
+                      <div class="payoff-inputs">
+                        <input type="number" class="payoff-num" id="p1-0-1" aria-label="行1列2 プレイヤー1利得" />
+                        <span>,</span>
+                        <input type="number" class="payoff-num" id="p2-0-1" aria-label="行1列2 プレイヤー2利得" />
+                      </div>
+                      <div class="cell-badges" id="badges-0-1"></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th id="game-row-1">自白</th>
+                    <td class="payoff-cell" id="cell-1-0">
+                      <div class="payoff-inputs">
+                        <input type="number" class="payoff-num" id="p1-1-0" aria-label="行2列1 プレイヤー1利得" />
+                        <span>,</span>
+                        <input type="number" class="payoff-num" id="p2-1-0" aria-label="行2列1 プレイヤー2利得" />
+                      </div>
+                      <div class="cell-badges" id="badges-1-0"></div>
+                    </td>
+                    <td class="payoff-cell" id="cell-1-1">
+                      <div class="payoff-inputs">
+                        <input type="number" class="payoff-num" id="p1-1-1" aria-label="行2列2 プレイヤー1利得" />
+                        <span>,</span>
+                        <input type="number" class="payoff-num" id="p2-1-1" aria-label="行2列2 プレイヤー2利得" />
+                      </div>
+                      <div class="cell-badges" id="badges-1-1"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="lab-insight" id="game-analysis"></div>
+            </div>
+
+            <!-- Repeated Prisoner's Dilemma Arena -->
+            <div class="arena-box" style="margin-top:0;">
+              <p class="lab-badge" style="color:var(--accent-primary);">MINI ARENA · 5 ROUNDS</p>
+              <h4 style="font-size:1.05rem;margin-bottom:6px;">繰り返し囚人のジレンマ：CPU対戦体験</h4>
+              <p style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:12px;">
+                双方協調で <strong>+3点</strong>、自分だけ裏切りで <strong>+5点</strong>（相手0点）、双方裏切りで <strong>+1点</strong>。5ラウンドの合計点を競おう！
+              </p>
+
+              <div class="control-group" style="margin-bottom:12px;">
+                <label class="control-label-row" for="arena-cpu-strategy">
+                  <span>CPUの戦略</span>
+                </label>
+                <select id="arena-cpu-strategy" class="search-input" style="max-width:100%;padding:8px 10px;">
+                  <option value="tft">しっぺ返し戦略 (Tit-for-Tat)：最初は協調、次はあなたの直前の手を真似る</option>
+                  <option value="grim">グリム・トリガー：一度でも裏切られたら以後ずっと裏切る</option>
+                  <option value="defect">常に裏切る (All-D)：容赦なく毎回裏切る</option>
+                  <option value="cooperate">常に協調 (All-C)：毎回協調する</option>
+                </select>
+              </div>
+
+              <div class="hero-cta-row" style="margin-bottom:12px;">
+                <button type="button" class="btn btn-primary btn-sm" id="arena-coop-btn">協調する (C)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="arena-defect-btn">裏切る (D)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="arena-reset-btn">リセット</button>
+              </div>
+
+              <div class="lab-metrics" style="margin-top:0;">
+                <div class="metric-box">
+                  <div class="metric-label">ラウンド</div>
+                  <div class="metric-val" id="arena-round">0 / 5</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">あなたの得点</div>
+                  <div class="metric-val is-green" id="arena-you">0</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">CPUの得点</div>
+                  <div class="metric-val is-blue" id="arena-cpu">0</div>
+                </div>
+              </div>
+
+              <div class="arena-log" id="arena-log"></div>
+              <div class="lab-insight" id="arena-summary" style="margin-top:12px;">
+                「協調する」または「裏切る」を押して第1ラウンドを開始してください。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 05: 行動経済学
+         ==================================================================== -->
+    <section class="section" id="behavioral">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-index">CHAPTER 05 · BEHAVIORAL ECONOMICS</p>
+            <h2 class="section-title">行動経済学 — 「合理的でない人間」の意思決定</h2>
+            <p class="section-lead">
+              伝統的経済学の「常に合理的なホモ・エコノミカス」に対し、心理学の実験知見を融合させて、人間の直感・感情・認知バイアスを科学します。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-chapter="behavioral">○ この章を学習済みにする</button>
+        </div>
+
+        <!-- Interactive Lab 5: Prospect Theory -->
+        <div class="lab-panel" id="lab-prospect" style="margin-top:0;">
+          <div class="lab-header">
+            <div>
+              <p class="lab-badge">INTERACTIVE LAB 05 · PROSPECT THEORY</p>
+              <h3 class="lab-title">プロスペクト理論：価値関数と損失回避シミュレーター</h3>
+              <p class="lab-desc">
+                カーネマン＆トヴェルスキーが提唱した価値関数 v(x) のパラメータを動かし、「得る喜び」と「失う痛み」の非対称なS字カーブを体感します。
+              </p>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label-row" for="prospect-lambda">
+                  <span>損失回避係数 λ（標準 2.25）</span>
+                  <span class="control-value" id="prospect-lambda-val">2.25</span>
+                </label>
+                <input id="prospect-lambda" type="range" min="1.0" max="3.5" step="0.05" value="2.25" />
+                <span class="control-hint">1.0 で利得と損失が対称、2.25 では失う痛みが得る喜びの2.25倍になります。</span>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="prospect-alpha">
+                  <span>感応度逓減パラメータ α（標準 0.88）</span>
+                  <span class="control-value" id="prospect-alpha-val">0.88</span>
+                </label>
+                <input id="prospect-alpha" type="range" min="0.45" max="1.00" step="0.02" value="0.88" />
+                <span class="control-hint">小さいほど金額が大きくなるにつれ感覚が麻痺しやすくなります（1万円→2万円の差は大きいが、100万円→101万円の差は小さく感じる）。</span>
+              </div>
+
+              <div class="lab-metrics" style="margin-top:4px;">
+                <div class="metric-box">
+                  <div class="metric-label">+5万円の喜び</div>
+                  <div class="metric-val is-green" id="prospect-gain5">+4.12</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">-5万円の痛み</div>
+                  <div class="metric-val is-red" id="prospect-loss5">-9.27</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">痛み / 喜び 比率</div>
+                  <div class="metric-val is-amber" id="prospect-ratio">2.25 倍</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="canvas-frame">
+                <canvas id="prospect-canvas" width="700" height="340" aria-label="プロスペクト理論の価値関数S字カーブ"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Question Behavioral Self-Experiment -->
+          <div class="experiment-grid">
+            <div class="exp-card">
+              <h4>体験テスト①：利得の局面（あなたはどちらを選ぶ？）</h4>
+              <div class="exp-options">
+                <button type="button" class="exp-btn" data-exp-q="gain" data-exp-val="safe">A. 確実に 5万円 をもらう（期待値 5万円）</button>
+                <button type="button" class="exp-btn" data-exp-q="gain" data-exp-val="risky">B. コインを投げて表なら 10万円、裏なら 0円（期待値 5万円）</button>
+              </div>
+            </div>
+            <div class="exp-card">
+              <h4>体験テスト②：損失の局面（借金5万円を背負ったと仮定）</h4>
+              <div class="exp-options">
+                <button type="button" class="exp-btn" data-exp-q="loss" data-exp-val="safe">C. 確実に 5万円 を支払う（期待値 −5万円）</button>
+                <button type="button" class="exp-btn" data-exp-q="loss" data-exp-val="risky">D. 50%の確率で 10万円支払うが、50%で帳消し（期待値 −5万円）</button>
+              </div>
+            </div>
+          </div>
+          <div class="lab-insight" id="exp-result">
+            テスト①と②を両方選ぶと、あなたの選択傾向とプロスペクト理論の「反射効果」を診断します。
+          </div>
+        </div>
+
+        <h3 class="subsection-title">知っておきたい代表的な認知バイアス &amp; ナッジ</h3>
+        <div class="card-grid-4" id="biases-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 06: 国際経済学＆経済思想史
+         ==================================================================== -->
+    <section class="section section-alt" id="international">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-index">CHAPTER 06 · INTERNATIONAL ECONOMICS &amp; HISTORY OF THOUGHT</p>
+            <h2 class="section-title">国際経済学 &amp; 経済思想史 — 貿易・為替と知の系譜</h2>
+            <p class="section-lead">
+              国境を越えるモノとマネーの法則（比較優位・為替レート・トリレンマ）と、アダム・スミスから現代のノーベル賞経済学者まで250年の思想の歩みを辿ります。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-chapter="international">○ この章を学習済みにする</button>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="concept-card">
+            <span class="concept-tag">Exchange Rates</span>
+            <h3>為替レート決定のメカニズム</h3>
+            <p>
+              短期の為替は内外の<strong>金利差（金利平価説）</strong>や投資家のリスク選好で大きく動き、長期では同じモノが国内外で同じ価格になる水準（<strong>購買力平価 PPP</strong>）へ引き戻される傾向があります。円安は輸出企業に追い風・輸入物価高の要因となります。
+            </p>
+          </article>
+          <article class="concept-card">
+            <span class="concept-tag is-slate">Impossible Trinity</span>
+            <h3>国際金融のトリレンマ</h3>
+            <p>
+              ①<strong>自由な資本移動</strong>、②<strong>独立した金融政策</strong>、③<strong>固定為替相場制</strong>の3つは同時に成り立ちません。日本・米国・ユーロ圏は「変動相場制」を採ることで①②を確保し、香港などは金融政策を米国に連動させて①③を選んでいます。
+            </p>
+          </article>
+          <article class="concept-card">
+            <span class="concept-tag is-amber">Balance of Payments</span>
+            <h3>経常収支とJカーブ効果</h3>
+            <p>
+              経常収支は貿易収支だけでなく、海外子会社の配当や利子である<strong>第一次所得収支</strong>を含みます。通貨安になっても契約価格の改定が先行し輸出数量増が遅れるため、貿易収支は一時悪化してから改善する<strong>Jカーブ効果</strong>を描きます。
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 6: Comparative Advantage Calculator -->
+        <div class="lab-panel" id="lab-trade">
+          <div class="lab-header">
+            <div>
+              <p class="lab-badge">INTERACTIVE LAB 06 · RICARDIAN TRADE MODEL</p>
+              <h3 class="lab-title">リカードの比較優位シミュレーター（絶対優位がなくても貿易が得する理由）</h3>
+              <p class="lab-desc">
+                A国・B国が「自動車1台」「ワイン1本」を作るのに必要な労働時間を変えて、機会費用と比較優位・貿易利益（特化による増産）を即座に検証できます。
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="trade-reset-btn">リカード標準例に戻す</button>
+          </div>
+
+          <div class="card-grid-2">
+            <div class="exp-card" style="background:var(--bg-inset);">
+              <h4>A国の必要労働時間（1単位あたり）</h4>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label class="control-label-row" for="trade-a-car">
+                  <span>自動車 1台</span>
+                  <span class="control-value" id="trade-a-car-val">4 時間</span>
+                </label>
+                <input id="trade-a-car" type="range" min="1" max="20" step="1" value="4" />
+              </div>
+              <div class="control-group">
+                <label class="control-label-row" for="trade-a-wine">
+                  <span>ワイン 1本</span>
+                  <span class="control-value" id="trade-a-wine-val">6 時間</span>
+                </label>
+                <input id="trade-a-wine" type="range" min="1" max="20" step="1" value="6" />
+              </div>
+              <p class="control-hint" id="trade-a-oc" style="margin-top:10px;"></p>
+            </div>
+
+            <div class="exp-card" style="background:var(--bg-inset);">
+              <h4>B国の必要労働時間（1単位あたり）</h4>
+              <div class="control-group" style="margin-bottom:12px;">
+                <label class="control-label-row" for="trade-b-car">
+                  <span>自動車 1台</span>
+                  <span class="control-value" id="trade-b-car-val">12 時間</span>
+                </label>
+                <input id="trade-b-car" type="range" min="1" max="20" step="1" value="12" />
+              </div>
+              <div class="control-group">
+                <label class="control-label-row" for="trade-b-wine">
+                  <span>ワイン 1本</span>
+                  <span class="control-value" id="trade-b-wine-val">8 時間</span>
+                </label>
+                <input id="trade-b-wine" type="range" min="1" max="20" step="1" value="8" />
+              </div>
+              <p class="control-hint" id="trade-b-oc" style="margin-top:10px;"></p>
+            </div>
+          </div>
+
+          <div class="lab-insight" id="trade-result" style="margin-top:16px;"></div>
+        </div>
+
+        <h3 class="subsection-title">経済思想史タイムライン（1776–2024）</h3>
+        <div class="chip-group" id="history-filters" role="group" aria-label="経済学派で絞り込み"></div>
+        <div class="timeline-list" id="history-list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 07: 経済学チェッククイズ & 経済学用語辞典
+         ==================================================================== -->
+    <section class="section" id="quiz-glossary">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-index">CHAPTER 07 · PRACTICE QUIZ &amp; GLOSSARY</p>
+            <h2 class="section-title">経済学チェッククイズ &amp; 用語辞典</h2>
+            <p class="section-lead">
+              経済学検定・大学教養レベルの厳選15問で理解度を確認し、52語の検索付き用語辞典をいつでもリファレンスとして活用できます。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-chapter="quiz-glossary">○ この章を学習済みにする</button>
+        </div>
+
+        <!-- Quiz Box -->
+        <div class="quiz-box" id="quiz-section">
+          <div class="quiz-top">
+            <div>
+              <span class="concept-tag" id="quiz-cat">ミクロ経済学</span>
+              <span class="mono" id="quiz-progress" style="margin-left:8px;font-size:0.85rem;color:var(--ink-secondary);">Q1 / 15</span>
+            </div>
+            <div class="mono" style="font-size:0.88rem;">
+              正解数：<strong id="quiz-score">0</strong> / <span id="quiz-answered">0</span>
+            </div>
+          </div>
+
+          <div id="quiz-body">
+            <h3 class="quiz-question" id="quiz-question"></h3>
+            <div class="quiz-choices" id="quiz-choices"></div>
+            <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+            <div class="quiz-actions">
+              <div class="chip-group">
+                <button type="button" class="btn btn-secondary btn-sm" id="quiz-restart-btn">最初からやり直す</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="quiz-review-wrong-btn" hidden>間違えた問題だけ復習</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" hidden>次の問題へ →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glossary -->
+        <h3 class="subsection-title" id="glossary">検索対応・経済学用語辞典（52語）</h3>
+        <div class="glossary-toolbar">
+          <div class="chip-group" id="glossary-filters" role="group" aria-label="用語カテゴリフィルタ"></div>
+          <div style="display:flex;align-items:center;gap:12px;flex:1 1 260px;justify-content:flex-end;">
+            <input
+              type="search"
+              id="glossary-search"
+              class="search-input"
+              placeholder="キーワードで絞り込み（例：弾力性、GDP、ナッシュ…）"
+              aria-label="経済学用語を検索"
+            />
+            <span class="mono" id="glossary-count" style="font-size:0.82rem;color:var(--ink-muted);white-space:nowrap;">52 語</span>
+          </div>
+        </div>
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER + COMPACT HISATORNOTEBOOK PR + VISITOR COUNTER PANEL
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Sponsor Banner 02 (Compact) -->
+      <aside class="sponsor-compact" aria-label="スポンサー紹介：HisatorNotebook">
+        <div class="sponsor-compact-left">
+          <img
+            class="sponsor-compact-logo"
+            src="./assets/hisator-logo.png"
+            width="48"
+            height="48"
+            alt="HisatorNotebook アプリアイコン"
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <div class="sponsor-compact-title">
+              <span class="sponsor-pr-tag" style="margin-right:6px;vertical-align:middle;">PR</span>
+              学んだ経済理論を自分の知識マップへ — HisatorNotebook
+            </div>
+            <div class="sponsor-compact-sub">
+              マインドマップ・PDF直接書き込み・3大AI（ChatGPT / Gemini / Claude）・317資格試験対策をWindows / Androidでひとつに。
+            </div>
+          </div>
+        </div>
+        <a
+          class="btn btn-primary btn-sm"
+          id="hisator-footer-cta"
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+        >
+          hisator-notebook.com を開く ↗
+        </a>
+      </aside>
+
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <img class="brand-mark" src="./favicon.svg" alt="" width="30" height="30" />
+            <span class="brand-text">
+              <span class="brand-title">経済学アトラス</span>
+              <span class="brand-sub">Economics Atlas · Interactive Study Guide</span>
+            </span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);max-width:52ch;margin-bottom:12px;">
+            ミクロ・マクロ・金融・ゲーム理論・行動経済学・国際経済・経済思想史を、インタラクティブな実験グラフと演習で体系的に学べる無料学習サイトです。
+          </p>
+          <p style="font-size:0.82rem;color:var(--ink-muted);">
+            <a href="https://github.com/PG-Darksan/economics" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
+            ·
+            <a href="https://pg-darksan.github.io/" target="_blank" rel="noopener noreferrer">制作物ポータル</a>
+            ·
+            <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+          </p>
+        </div>
+
+        <!-- Dedicated Visitor Counter Panel -->
+        <section class="visitor-panel" id="visitor-counter" aria-label="来客数カウンター">
+          <div class="visitor-panel-head">
+            <h2 class="visitor-panel-title">来客数カウンター</h2>
+            <span class="visitor-status">
+              <span class="counter-dot" id="visitor-status-dot" aria-hidden="true"></span>
+              <span id="visitor-status-text">集計中...</span>
+            </span>
+          </div>
+          <div class="visitor-stats-grid">
+            <div class="visitor-stat">
+              <div class="visitor-stat-label">累計来客数</div>
+              <div class="visitor-stat-num" id="footer-visitor-total">------</div>
+            </div>
+            <div class="visitor-stat">
+              <div class="visitor-stat-label">本日 (JST)</div>
+              <div class="visitor-stat-num" id="footer-visitor-today">-</div>
+            </div>
+            <div class="visitor-stat">
+              <div class="visitor-stat-label">あなたの訪問</div>
+              <div class="visitor-stat-num" id="footer-visitor-personal">1 回目</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 経済学アトラス (PG-Darksan) — Published on GitHub Pages</span>
+        <span>本サイトの数値シミュレーションは経済理論の直感理解を目的とした教育用モデルです。</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       GLOBAL SEARCH MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="modal-search-title">
+    <div class="modal-dialog">
+      <div class="modal-search-bar">
+        <span class="sr-only" id="modal-search-title">サイト内横断検索</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="global-search-input"
+          placeholder="章・経済学者・用語を検索（例：死荷重、ケインズ、プロスペクト、比較優位）"
+          autocomplete="off"
+        />
+        <button type="button" class="icon-btn" id="close-search-btn" aria-label="検索を閉じる">ESC</button>
+      </div>
+      <div class="modal-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <script src="./js/data.js" defer></script>
+  <script src="./js/charts.js" defer></script>
+  <script src="./js/visitor-counter.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
