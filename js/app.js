@@ -336,27 +336,27 @@
       if (controlMode === "tax") {
         if (params.tax === 0) {
           insightEl.innerHTML =
-            `<strong>自由市場のパレート最適状態：</strong>需要曲線と供給曲線の交点で取引が成立し、死荷重（DWL）は <strong>0</strong>。社会的総余剰（消費者余剰＋生産者余剰）が <strong>${res.totalSurplus.toLocaleString("ja-JP")}</strong> で最大化されています。`;
+            `<strong>自由市場のパレート最適状態：</strong>需要曲線と供給曲線の交点で取引が成立し、死荷重（DWL）は <strong>0</strong>。社会的総余剰（消費者余剰＋生産者余剰）が <strong>${res.totalSurplus.toLocaleString("ja-JP")}</strong> で最大化。`;
         } else {
           const sellerShare = 100 - res.buyerTaxShare;
           insightEl.innerHTML =
-            `<strong>従量税 ${params.tax}円 の帰着と死荷重：</strong>買い手は <strong>${res.buyerTaxShare}%</strong>、売り手は <strong>${sellerShare}%</strong> の税負担を実質的に分け合っています（弾力性が小さい側ほど負担が重くなります）。取引量減少により <strong>${res.dwl.toLocaleString("ja-JP")}</strong> の死荷重が発生しました。`;
+            `<strong>従量税 ${params.tax}円 の帰着と死荷重：</strong>買い手は <strong>${res.buyerTaxShare}%</strong>、売り手は <strong>${sellerShare}%</strong> の税負担を実質的に分け合う（弾力性が小さい側ほど重い）。取引量減少で <strong>${res.dwl.toLocaleString("ja-JP")}</strong> の死荷重が発生。`;
         }
       } else if (controlMode === "ceiling") {
         if (res.shortage > 0) {
           insightEl.innerHTML =
-            `<strong>有効な価格上限（家賃規制など）：</strong>均衡価格より低く抑えた結果、供給が減って <strong>${res.shortage.toFixed(1)} 万個分の超過需要（品不足・行列）</strong> と死荷重 <strong>${res.dwl.toLocaleString("ja-JP")}</strong> が発生しています。`;
+            `<strong>有効な価格上限（家賃規制など）：</strong>均衡価格より低く抑えた結果、供給が減って <strong>${res.shortage.toFixed(1)} 万個分の超過需要（品不足・行列）</strong> と死荷重 <strong>${res.dwl.toLocaleString("ja-JP")}</strong> が発生。`;
         } else {
           insightEl.innerHTML =
-            `<strong>拘束力のない価格上限：</strong>上限価格 (${params.controlPrice}円) が市場均衡価格より高いため、市場に影響を与えず自由均衡のまま成立しています。`;
+            `<strong>拘束力のない価格上限：</strong>上限価格 (${params.controlPrice}円) が市場均衡価格より高いため、市場に影響せず自由均衡のまま成立。`;
         }
       } else {
         if (res.surplusQty > 0) {
           insightEl.innerHTML =
-            `<strong>有効な価格下限（最低価格保証など）：</strong>均衡価格より高く固定した結果、需要が減って <strong>${res.surplusQty.toFixed(1)} 万個分の超過供給（売れ残り・失業圧力）</strong> と死荷重 <strong>${res.dwl.toLocaleString("ja-JP")}</strong> が生じています。`;
+            `<strong>有効な価格下限（最低価格保証など）：</strong>均衡価格より高く固定した結果、需要が減って <strong>${res.surplusQty.toFixed(1)} 万個分の超過供給（売れ残り・失業圧力）</strong> と死荷重 <strong>${res.dwl.toLocaleString("ja-JP")}</strong> が生じる。`;
         } else {
           insightEl.innerHTML =
-            `<strong>拘束力のない価格下限：</strong>下限価格 (${params.controlPrice}円) が市場均衡価格より低いため、市場はそのまま自由均衡で落ち着いています。`;
+            `<strong>拘束力のない価格下限：</strong>下限価格 (${params.controlPrice}円) が市場均衡価格より低いため、市場は自由均衡のまま。`;
         }
       }
     }
@@ -465,14 +465,14 @@
             `<strong>流動性のわな（金融政策の限界）：</strong>名目利子率がゼロ近傍に張り付いているため、伝統的な金融緩和で LM曲線を右に動かしても利子率が下がらず、GDP はほとんど増えません。`;
         } else if (params.fiscalShift > 0) {
           ins.innerHTML =
-            `<strong>流動性のわなでの財政出動：</strong>LM曲線が水平領域にあるため、政府支出を増やしても利子率上昇（クラウディングアウト）がほぼ起きず、財政政策が極めて高い景気押上効果を発揮します。`;
+            `<strong>流動性のわなでの財政出動：</strong>LM曲線が水平領域にあるため、政府支出を増やしても利子率上昇（クラウディングアウト）がほぼ起きず、財政政策の景気押上効果が極めて高い。`;
         } else {
           ins.innerHTML =
-            `<strong>流動性のわなモード有効：</strong>ゼロ金利下限を再現中。金融緩和スライダーと財政政策スライダーをそれぞれ動かして効き目の違いを比べてみてください。`;
+            `<strong>流動性のわなモード有効：</strong>ゼロ金利下限を再現中。金融緩和と財政政策のスライダーを動かして効き目を比較`;
         }
       } else if (params.fiscalShift > 0 && params.moneyShift > 0) {
         ins.innerHTML =
-          `<strong>ポリシーミックス（財政拡張＋金融緩和）：</strong>財政出動による金利上昇圧力を金融緩和が吸収するため、クラウディングアウトを抑えながら GDP を <strong>+${res.deltaY}兆円</strong> 大きく押し上げています。`;
+          `<strong>ポリシーミックス（財政拡張＋金融緩和）：</strong>財政出動による金利上昇圧力を金融緩和が吸収するため、クラウディングアウトを抑えて GDP を <strong>+${res.deltaY}兆円</strong> 押し上げる。`;
       } else if (params.fiscalShift > 0 && params.moneyShift === 0) {
         ins.innerHTML =
           `<strong>財政拡張とクラウディングアウト：</strong>IS曲線が右シフトして GDP は <strong>+${res.deltaY}兆円</strong> 増えましたが、同時に利子率が <strong>+${res.deltaR}%pt</strong> 上昇したため、民間投資が約 <strong>${res.crowdingOut}兆円</strong> 押し出されました。`;
@@ -481,7 +481,7 @@
           `<strong>金融緩和（LM右シフト）：</strong>マネー供給増により利子率が <strong>${res.deltaR}%pt</strong> 低下し、企業の設備投資が刺激されて GDP が <strong>+${res.deltaY}兆円</strong> 拡大しました。`;
       } else {
         ins.innerHTML =
-          `現在の均衡は GDP = <strong>${res.y1}兆円</strong>、利子率 = <strong>${res.r1}%</strong>（単純乗数 k = ${res.multiplier}）。財政・金融スライダーを動かして政策の波及を比較してください。`;
+          `現在の均衡は GDP = <strong>${res.y1}兆円</strong>、利子率 = <strong>${res.r1}%</strong>（単純乗数 k = ${res.multiplier}）。財政・金融スライダーで政策の波及を比較`;
       }
     }
 
@@ -500,7 +500,7 @@
       $("#mult-wave8").textContent = `${res.wave8Cum} 兆円 (${res.coveragePct}%)`;
 
       $("#mult-insight").innerHTML =
-        `初期投資 <strong>${params.initialSpend}兆円</strong> が家計の所得となり、その <strong>${Math.round(params.mpc * 100)}%</strong> が次の消費へ回る連鎖が繰り返されると、理論上の総GDP押上額は <strong>${res.totalImpact}兆円（${res.multiplier}倍）</strong> に達します。第8波までで全体の <strong>${res.coveragePct}%</strong> が実現します。`;
+        `初期投資 <strong>${params.initialSpend}兆円</strong> が家計の所得となり、その <strong>${Math.round(params.mpc * 100)}%</strong> が次の消費へ回る連鎖が繰り返されると、理論上の総GDP押上額は <strong>${res.totalImpact}兆円（${res.multiplier}倍）</strong> に達する。第8波までで全体の <strong>${res.coveragePct}%</strong> が実現。`;
     }
 
     if (tabIslm && tabMult) {
@@ -602,11 +602,11 @@
 
       const hint = $("#fisher-insight");
       if (exactReal < -0.05) {
-        hint.textContent = "実質金利がマイナス：現金預金は10年で購買力が目減りする一方、企業や住宅ローンの借入負担は実質的に軽くなります。";
+        hint.textContent = "実質金利がマイナス：現金預金は10年で購買力が目減りする一方、企業や住宅ローンの借入負担は実質的に軽くなる。";
       } else if (exactReal > 0.05) {
-        hint.textContent = "実質金利がプラス：インフレを上回る利回りを得られ、貯蓄の実質購買力が増加します。反面、借入コストは重くなります。";
+        hint.textContent = "実質金利がプラス：インフレを上回る利回りを得られ、貯蓄の実質購買力が増加する。反面、借入コストは重くなる。";
       } else {
-        hint.textContent = "実質金利がほぼゼロ：金利による増加分と物価上昇による目減り分がちょうど相殺されています。";
+        hint.textContent = "実質金利がほぼゼロ：金利による増加分と物価上昇による目減り分がちょうど相殺される。";
       }
     }
 
@@ -722,10 +722,10 @@
       const analysisEl = $("#game-analysis");
       if (nashList.length === 0) {
         analysisEl.innerHTML =
-          "<strong>純粋戦略ナッシュ均衡なし：</strong>相手の手を読み合うじゃんけん型構造のため、確率的に手を混ぜる「混合戦略ナッシュ均衡」が存在します。";
+          "<strong>純粋戦略ナッシュ均衡なし：</strong>相手の手を読み合うじゃんけん型構造のため、確率的に手を混ぜる「混合戦略ナッシュ均衡」が存在する。";
       } else {
         analysisEl.innerHTML =
-          `<strong>検出された純粋戦略ナッシュ均衡（${nashList.length}個）：</strong>${escapeHtml(nashList.join(" ／ "))}。<br />赤枠下線の数値は、相手の戦略を固定したときの各プレイヤーの最適反応を示しています。`;
+          `<strong>検出された純粋戦略ナッシュ均衡（${nashList.length}個）：</strong>${escapeHtml(nashList.join(" ／ "))}。<br />赤枠下線の数値は、相手の戦略を固定したときの各プレイヤーの最適反応を示す。`;
       }
     }
 
@@ -778,7 +778,7 @@
 
       const summary = $("#arena-summary");
       if (round === 0) {
-        summary.textContent = "「協調する」または「裏切る」を押して第1ラウンドを開始してください。";
+        summary.textContent = "「協調する」か「裏切る」を押して第1ラウンドを開始";
       } else if (finished) {
         const verdict =
           youScore > cpuScore
@@ -789,7 +789,7 @@
         const note =
           youScore >= 15 && cpuScore >= 15
             ? "互いに協調を維持したことで、双方とも最高水準の合計15点（パレート最適）に到達しました！"
-            : "目先の裏切りは1回だけ高得点になりますが、相手の報復（しっぺ返し等）を招くと長期合計点が伸び悩みます。";
+            : "目先の裏切りは1回だけ高得点だが、相手の報復（しっぺ返し等）を招くと長期合計点が伸び悩む。";
         summary.innerHTML = `<strong>5ラウンド終了：${verdict}</strong>（あなた ${youScore}点 vs CPU ${cpuScore}点）<br />${note}`;
       } else {
         const last = history[history.length - 1];
@@ -894,22 +894,22 @@
 
         const resEl = $("#exp-result");
         if (!picks.gain || !picks.loss) {
-          resEl.textContent = "もう一方のテストも選ぶと、あなたの判断パターンを診断します。";
+          resEl.textContent = "もう一方のテストも選ぶと判断パターンを診断";
           return;
         }
 
         if (picks.gain === "safe" && picks.loss === "risky") {
           resEl.innerHTML =
-            "<strong>典型的なプロスペクト理論パターン（反射効果）！</strong><br />利得では確実な5万円（リスク回避）、損失では一発逆転の賭け（リスク追求）を選びました。カーネマンらの実験でも大半の人がこの選択をし、期待値が同じでも参照点の上下でリスク態度が反転することが実証されています。";
+            "<strong>典型的なプロスペクト理論パターン（反射効果）！</strong><br />利得では確実な5万円（リスク回避）、損失では一発逆転の賭け（リスク追求）を選んだ。カーネマンらの実験でも大半の人がこの選択をし、期待値が同じでも参照点の上下でリスク態度が反転することが実証されている。";
         } else if (picks.gain === "safe" && picks.loss === "safe") {
           resEl.innerHTML =
-            "<strong>一貫したリスク回避型（伝統的期待効用理論に近い選択）！</strong><br />利得でも損失でもブレの少ない確実な選択肢を選びました。不確実性を避ける堅実な選好を持っています。";
+            "<strong>一貫したリスク回避型（伝統的期待効用理論に近い選択）！</strong><br />利得でも損失でもブレの少ない確実な選択肢を選んだ。不確実性を避ける堅実な選好。";
         } else if (picks.gain === "risky" && picks.loss === "risky") {
           resEl.innerHTML =
-            "<strong>一貫したリスク追求型！</strong><br />儲けの場面でも損失の場面でも勝負に出るアグレッシブな選好です。期待値はどちらも同じですが、分散の大きい結果を楽しむ傾向があります。";
+            "<strong>一貫したリスク追求型！</strong><br />儲けの場面でも損失の場面でも勝負に出る攻めの選好。期待値は同じだが、分散の大きい結果を好む傾向がある。";
         } else {
           resEl.innerHTML =
-            "<strong>ユニークな逆反射パターン！</strong><br />利得では勝負に出て、損失では確実に損切りする（プロトレーダー的な）選択です。感情的な損失回避に流されにくい判断と言えます。";
+            "<strong>ユニークな逆反射パターン！</strong><br />利得では勝負に出て、損失では確実に損切りする（プロトレーダー的な）選択。感情的な損失回避に流されにくい判断。";
         }
       });
     });
@@ -951,7 +951,7 @@
 
       if (Math.abs(ocACar - ocBCar) < 0.001) {
         resEl.innerHTML =
-          "<strong>機会費用が完全一致：</strong>両国の国内交換比率が全く同じであるため、この設定では比較優位による貿易利益は発生しません。どちらかの時間を1時間だけ変えてみてください。";
+          "<strong>機会費用が完全一致：</strong>両国の国内交換比率が同じため、この設定では比較優位による貿易利益は発生しない。どちらかの時間を1時間だけ変えて確認";
         return;
       }
 
@@ -965,15 +965,15 @@
         const specWine = 120 / bW;
         resEl.innerHTML =
           `<strong>判定：A国は「自動車」、B国は「ワイン」に比較優位！</strong> ${absNote}<br />` +
-          `各国120時間の労働を半分ずつ使う自給自足では世界合計 <strong>自動車 ${autarkyCars.toFixed(1)}台 ＋ ワイン ${autarkyWine.toFixed(1)}本</strong> ですが、` +
-          `比較優位財に完全特化すると <strong>自動車 ${specCars.toFixed(1)}台 ＋ ワイン ${specWine.toFixed(1)}本</strong> へと生産効率が跳ね上がります（自動車1台＝ワイン ${ocACar.toFixed(2)}〜${ocBCar.toFixed(2)}本 の間で交換すれば双方が得をします）。`;
+          `各国120時間の労働を半分ずつ使う自給自足では世界合計 <strong>自動車 ${autarkyCars.toFixed(1)}台 ＋ ワイン ${autarkyWine.toFixed(1)}本</strong> だが、` +
+          `比較優位財に完全特化すると <strong>自動車 ${specCars.toFixed(1)}台 ＋ ワイン ${specWine.toFixed(1)}本</strong> へ生産効率が上がる（自動車1台＝ワイン ${ocACar.toFixed(2)}〜${ocBCar.toFixed(2)}本 の間で交換すれば双方が得をする）。`;
       } else {
         const specCars = 120 / bC;
         const specWine = 120 / aW;
         resEl.innerHTML =
           `<strong>判定：B国は「自動車」、A国は「ワイン」に比較優位！</strong> ${absNote}<br />` +
-          `各国120時間の労働を半分ずつ使う自給自足では世界合計 <strong>自動車 ${autarkyCars.toFixed(1)}台 ＋ ワイン ${autarkyWine.toFixed(1)}本</strong> ですが、` +
-          `比較優位財に完全特化すると <strong>自動車 ${specCars.toFixed(1)}台 ＋ ワイン ${specWine.toFixed(1)}本</strong> へと世界全体の生産フロンティアが拡大します（自動車1台＝ワイン ${ocBCar.toFixed(2)}〜${ocACar.toFixed(2)}本 の間で交換すれば双方Win-Win）。`;
+          `各国120時間の労働を半分ずつ使う自給自足では世界合計 <strong>自動車 ${autarkyCars.toFixed(1)}台 ＋ ワイン ${autarkyWine.toFixed(1)}本</strong> だが、` +
+          `比較優位財に完全特化すると <strong>自動車 ${specCars.toFixed(1)}台 ＋ ワイン ${specWine.toFixed(1)}本</strong> へ世界全体の生産フロンティアが拡大（自動車1台＝ワイン ${ocBCar.toFixed(2)}〜${ocACar.toFixed(2)}本 の間で交換すれば双方Win-Win）。`;
       }
     }
 
@@ -1083,8 +1083,8 @@
         fbEl.hidden = false;
         fbEl.innerHTML =
           wrongIds.size > 0
-            ? `間違えた問題が <strong>${wrongIds.size} 問</strong> あります。「間違えた問題だけ復習」ボタンから弱点を一気に潰しましょう！`
-            : "全問正解です！お見事。ぜひ各章のシミュレーターでも応用パラメータを試してみてください。";
+            ? `間違えた問題が <strong>${wrongIds.size} 問</strong> ある。「間違えた問題だけ復習」で弱点を潰す`
+            : "全問正解。各章のシミュレーターで応用パラメータも試す";
         nextBtn.hidden = true;
         return;
       }
@@ -1215,7 +1215,7 @@
                 `
               )
               .join("")
-          : `<p style="grid-column:1/-1;color:var(--ink-muted);padding:16px 0;">該当する用語が見つかりませんでした。別のキーワードをお試しください。</p>`;
+          : `<p style="grid-column:1/-1;color:var(--ink-muted);padding:16px 0;">該当する用語なし。別のキーワードで検索</p>`;
 
       $$("[data-gcat]", gFilters).forEach((btn) =>
         btn.addEventListener("click", () => {
