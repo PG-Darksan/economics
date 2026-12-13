@@ -2,7 +2,7 @@
 
 ミクロ経済学・マクロ経済学・金融政策・ゲーム理論・行動経済学・国際経済学・経済思想史を、**6つの動くインタラクティブ実験室**・厳選15問クイズ・52語検索辞典で体系的に学べる無料Web学習サイトです。
 
-- **公開URL (GitHub Pages)**: https://pg-darksan.github.io/economics/
+- **公開URL (GitHub Pages)**: https://economics.hisator-notebook.com/
 - **PR / 関連アプリ**: [HisatorNotebook](https://hisator-notebook.com/)
 
 ## 主な収録コンテンツと機能
